@@ -1,0 +1,11 @@
+services:
+  churn-api:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: churnsight-api
+    ports:
+      - "8000:8000"
+    volumes:
+      - ./models:/app/models:ro
+    restart: unless-stopped
